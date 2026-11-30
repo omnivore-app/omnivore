@@ -26,6 +26,7 @@ COPY /packages/web/package.json ./packages/web/package.json
 
 RUN yarn install --pure-lockfile --network-timeout=300000
 ADD /packages/web ./packages/web
+RUN cp -r /app/node_modules/pdfjs-dist/wasm ./packages/web/public/pdfjs-dist/wasm
 
 # We want an empty next.config.js when running in docker
 RUN echo "module.exports = {}" > ./packages/web/next.config.js

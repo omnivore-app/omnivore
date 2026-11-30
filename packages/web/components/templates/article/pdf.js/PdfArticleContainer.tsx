@@ -92,6 +92,7 @@ export default function PdfArticleContainer(props: PdfArticleContainerProps) {
     const loadingTask = pdfJsLib.getDocument({
       url: props.article.url,
       cMapUrl: window.location.origin + '/pdfjs-dist/cmaps/',
+      wasmUrl: window.location.origin + '/pdfjs-dist/wasm/',
       cMapPacked: true,
       enableXfa: true,
     })
