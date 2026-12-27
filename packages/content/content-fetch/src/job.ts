@@ -78,7 +78,7 @@ const getOpts = (job: SavePageJob): BulkJobOptions => {
 const getQueue = (dataSource: RedisDataSource | PostgresConnectionOptions) => {
   if (typeof dataSource !== 'string') {
     return new Queue(QUEUE_NAME, {
-      connection: dataSource as unknown as RedisDataSource,
+      connection: (dataSource as RedisDataSource).queueRedisClient,
     })
   }
 

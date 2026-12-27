@@ -232,7 +232,7 @@ export const savePageJob = async (data: Data, attemptsMade: number) => {
       }
     }
 
-    if (!content) {
+    if (!contents) {
       logger.info(
         'content not found from cache, downloading content from GCS',
         {
