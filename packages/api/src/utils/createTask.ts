@@ -71,7 +71,6 @@ import {
   getQueue,
   JOB_VERSION,
 } from '../queue-processor'
-import { redisDataSource } from '../redis_data_source'
 import { writeDigest } from '../services/digest'
 import { signFeatureToken } from '../services/features'
 import { OmnivoreAuthorizationHeader } from './auth'
@@ -688,17 +687,14 @@ export const enqueueRssFeedFetch = async (
     subscriptionGroup.url
   )}_${stringToHash(JSON.stringify(subscriptionGroup.userIds.sort()))}`
 
-  if (redisDataSource.workerRedisClient) {
-    let job = await queueRSSRefreshFeedJob(jobid, payload, {
-      priority: 'high',
-    })
-    if (!job || !job.id) {
-      throw 'unable to queue rss-refresh-feed-job, job did not enqueue'
-    }
-    return job.id
-  } else {
-    throw 'unable to queue rss-refresh-feed-job, redis is not configured'
+  // getQueue() picks Redis or Postgres, so no backend check is needed here
+  const job = await queueRSSRefreshFeedJob(jobid, payload, {
+    priority: 'high',
+  })
+  if (!job || !job.id) {
+    throw 'unable to queue rss-refresh-feed-job, job did not enqueue'
   }
+  return job.id
 }
 
 export const enqueueTriggerRuleJob = async (data: TriggerRuleJobData) => {

@@ -100,8 +100,9 @@ export const createWorker = (
     return worker
   }
 
-  const worker = new Worker(queueName, workFn(dataSource as RedisDataSource), {
-    connection: dataSource,
+  const redisDataSource = dataSource as RedisDataSource
+  const worker = new Worker(queueName, workFn(redisDataSource), {
+    connection: redisDataSource.queueRedisClient,
     ...opts,
   })
 
